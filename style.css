@@ -50,3 +50,23 @@ body{position:relative;max-width:100%}
 .meal-card>span{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;background:#fff2e8;color:var(--deep);font:800 12px var(--heading)}
 @media(max-width:980px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.meals-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.brand-mark{width:38px;height:38px;flex-basis:38px}.location-card{inset-inline-end:9px;bottom:9px;width:min(258px,calc(100% - 18px));padding:10px 12px;border-radius:16px}.location-card h2{font-size:15px}.location-line{font-size:9px}.map-search-link{font-size:11px;padding:6px 10px}.safety-grid{grid-template-columns:1fr;gap:10px}.info-placeholder{padding:15px 17px}.process-grid{grid-template-columns:1fr 1fr;gap:10px}.process-card{min-height:138px;padding:15px 13px}.process-card h3{font-size:14px}.process-card p{font-size:10px}.documents-list{grid-template-columns:1fr;padding:14px;gap:8px}.documents-list li{font-size:11px;padding:10px}.meals-grid{grid-template-columns:1fr 1fr;gap:9px}.meal-card{padding:14px 12px}.meal-card:last-child{grid-column:1/-1}.meal-card p{font-size:10px}}
+
+
+/* Brand lockup, play accents and touch states */
+.brand{direction:rtl;gap:10px}
+.brand-copy{text-align:right}
+.brand-copy strong{white-space:nowrap}
+
+body{isolation:isolate}
+body::before,body::after{position:fixed;z-index:0;display:block;pointer-events:none;user-select:none;white-space:pre;font-size:clamp(18px,2.4vw,26px);line-height:1;opacity:.13;contain:paint}
+body::before{content:"🧸  ⚽";right:clamp(10px,3vw,46px);top:28vh;animation:toy-drift-a 13s ease-in-out infinite}
+body::after{content:"🧱  🚗";left:clamp(10px,3vw,46px);bottom:18vh;animation:toy-drift-b 17s ease-in-out infinite}
+main,footer{position:relative;z-index:1}
+@keyframes toy-drift-a{0%,100%{transform:translate3d(0,0,0);opacity:.11}50%{transform:translate3d(-3px,-7px,0) rotate(-2deg);opacity:.16}}
+@keyframes toy-drift-b{0%,100%{transform:translate3d(0,0,0);opacity:.10}50%{transform:translate3d(3px,6px,0) rotate(2deg);opacity:.15}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;transform:none;opacity:.12}}
+
+a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
+.button,.main-nav a,.map-search-link,.whatsapp-link,button,[role="button"]{transition:transform .12s ease,filter .12s ease,color .25s ease,background-color .25s ease}
+.button:active,.main-nav a:active,.map-search-link:active,.whatsapp-link:active,button:active,[role="button"]:active{transform:scale(.985);filter:brightness(.94)}
+.button:focus-visible,.main-nav a:focus-visible,.map-search-link:focus-visible,.whatsapp-link:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid #f5a500;outline-offset:3px}
