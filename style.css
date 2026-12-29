@@ -70,3 +70,6 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
 .button,.main-nav a,.map-search-link,.whatsapp-link,button,[role="button"]{transition:transform .12s ease,filter .12s ease,color .25s ease,background-color .25s ease}
 .button:active,.main-nav a:active,.map-search-link:active,.whatsapp-link:active,button:active,[role="button"]:active{transform:scale(.985);filter:brightness(.94)}
 .button:focus-visible,.main-nav a:focus-visible,.map-search-link:focus-visible,.whatsapp-link:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid #f5a500;outline-offset:3px}
+
+/* Single-line Wonder Bloom lockup in header and footer */
+.brand-copy small{display:none}
