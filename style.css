@@ -59,8 +59,6 @@ body{position:relative;max-width:100%}
 
 body{isolation:isolate}
 main,footer{position:relative;z-index:1}
-@keyframes toy-drift-a{0%,100%{transform:translate3d(0,0,0);opacity:.11}50%{transform:translate3d(-3px,-7px,0) rotate(-2deg);opacity:.16}}
-@keyframes toy-drift-b{0%,100%{transform:translate3d(0,0,0);opacity:.10}50%{transform:translate3d(3px,6px,0) rotate(2deg);opacity:.15}}
 
 a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
 .button,.main-nav a,.map-search-link,.whatsapp-link,button,[role="button"]{transition:transform .12s ease,filter .12s ease,color .25s ease,background-color .25s ease}
@@ -78,7 +76,6 @@ body{position:relative;isolation:isolate;max-width:100%}.ambient-layer{z-index:0
 #toys{-webkit-mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.7) 7%,transparent 14%,transparent 86%,rgba(0,0,0,.7) 93%,#000 100%);mask-image:linear-gradient(to right,#000 0%,rgba(0,0,0,.7) 7%,transparent 14%,transparent 86%,rgba(0,0,0,.7) 93%,#000 100%)}
 #toys svg:nth-child(2){animation:toy-drift-a 19s ease-in-out infinite}
 #toys svg:nth-child(5){animation:toy-drift-b 23s ease-in-out infinite}
-#toys svg:nth-child(8){animation:toy-drift-a 27s ease-in-out infinite reverse}
 @keyframes toy-drift-a{0%,100%{transform:translate3d(0,0,0) rotate(-5deg);opacity:.46}50%{transform:translate3d(0,-5px,0) rotate(-2deg);opacity:.54}}
 @keyframes toy-drift-b{0%,100%{transform:translate3d(0,0,0) rotate(4deg);opacity:.46}50%{transform:translate3d(0,5px,0) rotate(1deg);opacity:.54}}
 main,footer{position:relative;z-index:1}.site-header{z-index:20}
@@ -101,16 +98,11 @@ a,button,[role="button"]{-webkit-tap-highlight-color:transparent}
  .main-nav:not(.open) a{transition-delay:0ms}
  .menu-toggle{position:relative;z-index:23}.menu-toggle span{transition:transform .25s ease,opacity .25s ease}.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  #toys{inset:70px 0 60px}
- #toys svg{width:clamp(38px,11vw,48px)!important;height:clamp(38px,11vw,48px)!important}
- #toys svg:nth-child(1){left:-10px!important;top:4%!important;width:41px!important;height:41px!important}
- #toys svg:nth-child(2){right:-8px!important;top:10%!important;width:48px!important;height:48px!important}
- #toys svg:nth-child(3){right:2%!important;top:24%!important;width:44px!important;height:44px!important}
- #toys svg:nth-child(4){left:-8px!important;top:36%!important;width:38px!important;height:38px!important}
- #toys svg:nth-child(5){right:-10px!important;top:50%!important;width:47px!important;height:47px!important}
- #toys svg:nth-child(6){left:-8px!important;top:64%!important;width:50px!important;height:50px!important}
- #toys svg:nth-child(7){right:-9px!important;top:74%!important;width:40px!important;height:40px!important}
- #toys svg:nth-child(8){left:2%!important;bottom:3%!important;width:36px!important;height:36px!important}
- #toys svg:nth-child(9){right:3%!important;bottom:4%!important;width:43px!important;height:43px!important}
+ #toys svg:nth-child(3),#toys svg:nth-child(4),#toys svg:nth-child(7),#toys svg:nth-child(8),#toys svg:nth-child(9){display:none}
+ #toys svg:nth-child(1){left:-16px!important;top:8%!important;width:70px!important;height:70px!important}
+ #toys svg:nth-child(2){right:-18px!important;top:32%!important;width:66px!important;height:66px!important}
+ #toys svg:nth-child(5){left:-22px!important;top:61%!important;width:78px!important;height:78px!important}
+ #toys svg:nth-child(6){right:-20px!important;top:88%!important;width:72px!important;height:72px!important;animation:none!important}
  .section-cue{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;margin:12px auto 0;padding:6px 13px;border:1px solid #f5e7e9;border-radius:999px;background:#fffaf9;color:var(--deep);font-size:10px;font-weight:700;line-height:1.3;box-shadow:0 4px 12px rgba(76,52,38,.06)}
  .section-cue span:last-child{font-size:15px;line-height:1}
  .section-heading h1{font-size:29px}
