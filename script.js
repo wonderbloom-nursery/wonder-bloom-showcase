@@ -8,6 +8,7 @@ const WHATSAPP = {
 const toast = document.querySelector(".toast");
 let toastTimer;
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
@@ -28,7 +29,6 @@ document.querySelectorAll(".whatsapp-link").forEach(link => {
   });
 });
 
-// Reveal on scroll with a graceful fallback.
 const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver((entries, obs) => {
@@ -44,16 +44,30 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   revealItems.forEach(item => item.classList.add("is-visible"));
 }
 
-// Mobile navigation.
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-nav.querySelectorAll("a").forEach(anchor => anchor.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
-
-document.getElementById("year").textContent = new Date().getFullYear();
+const menuBackdrop = document.querySelector(".menu-backdrop");
+function setMenuOpen(open) {
+  if (!menuToggle || !nav) return;
+  nav.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+  if (menuBackdrop) menuBackdrop.classList.toggle("open", open);
+}
+if (menuToggle && nav) {
+  menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
+  menuBackdrop?.addEventListener("click", () => setMenuOpen(false));
+  nav.querySelectorAll("a").forEach(anchor => anchor.addEventListener("click", () => setMenuOpen(false)));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+    if (!nav.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+  });
+}
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
