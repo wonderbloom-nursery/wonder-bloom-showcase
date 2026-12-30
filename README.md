@@ -6,12 +6,12 @@ Static responsive landing page built with HTML, CSS and vanilla JavaScript.
 Open `index.html` in a browser. No build step or package installation is required.
 
 ## WhatsApp setup
-Open `script.js` and add the real WhatsApp numbers in international format (digits only, without `+` or spaces):
+The numbers live in `script.js`, in international format (digits only, without `+` or spaces). Every button on the site opens the nursery's admin number, 01029383852 (`201029383852`):
 - `general`: main nursery WhatsApp number
 - `branch1`: first branch WhatsApp number
 - `branch2`: second branch WhatsApp number
 
-The WhatsApp buttons are intentionally not connected until real numbers are added. No booking links or booking forms are included.
+Each button keeps its own prefilled message in its `data-message` attribute. No booking links or booking forms are included.
 
 ## Before publishing
 1. Replace the sample branch titles and addresses in `index.html`.
